@@ -1,0 +1,135 @@
+/* --- Reseteo Básico y Estilos Generales --- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto; /* Centra el contenido */
+}
+
+a {
+    color: #0056b3;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- Cabecera (Header) --- */
+.main-header {
+    background-color: #ffffff;
+    padding: 15px 0;
+    border-bottom: 3px solid #0056b3; /* Color institucional */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.main-header .contenedor {
+    display: flex;
+    justify-content: space-between; /* Logo a la izquierda, nav a la derecha */
+    align-items: center;
+}
+
+.logo-texto {
+    font-size: 24px;
+    font-weight: bold;
+    color: #222;
+}
+
+.main-nav a {
+    margin-left: 15px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+}
+.main-nav a:hover {
+    color: #0056b3;
+    text-decoration: none;
+}
+
+/* --- Contenido Principal --- */
+.main-content {
+    padding: 30px 0; /* Espacio arriba y abajo */
+    min-height: 60vh; /* Asegura que el footer baje */
+}
+
+/* --- Pie de Página (Footer) --- */
+.main-footer {
+    background-color: #333;
+    color: #f0f0f0;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 30px;
+}
+.main-footer .lema {
+    font-style: italic;
+    font-size: 16px;
+    color: #ccc;
+}
+.main-footer p {
+    margin: 5px 0;
+}
+
+/* --- Estilos de la Página de Publicaciones --- */
+
+h1 {
+    border-bottom: 2px solid #0056b3;
+    padding-bottom: 5px;
+}
+
+.publicaciones-lista {
+    margin-top: 20px;
+}
+
+.publicacion-item {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.publicacion-item h3 {
+    margin-top: 0;
+    color: #0056b3;
+}
+
+.publicacion-meta {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+    display: flex;
+    flex-wrap: wrap; /* Para que se ajuste en móviles */
+}
+
+.publicacion-meta span {
+    margin-right: 20px;
+    margin-bottom: 5px;
+}
+
+.publicacion-item p {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.boton-descarga {
+    background-color: #0056b3;
+    color: #ffffff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.boton-descarga:hover {
+    background-color: #004494;
+    color: #ffffff;
+    text-decoration: none;
+}
