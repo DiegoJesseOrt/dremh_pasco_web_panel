@@ -30,10 +30,8 @@ $where_clauses = [];
 
 // A) Filtro de Área
 if (!$es_super_admin) {
-    // Si NO es super admin, forzamos su propia área
     $where_clauses[] = "P.id_area_competencia = " . intval($id_area_asignada_logueada);
 } else {
-    // Si ES super admin, verificamos si seleccionó un área específica en el filtro
     if (isset($_GET['filtro_area']) && !empty($_GET['filtro_area'])) {
         $id_area_filtro = intval($_GET['filtro_area']);
         $where_clauses[] = "P.id_area_competencia = $id_area_filtro";
@@ -76,168 +74,14 @@ $resultado_gestion = $conn->query($sql_gestion);
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Dashboard - DREMH Pasco</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Dashboard - DREMH Pasco</title>
+    
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" href="../assets/img/dremhlogoicon.png" type="image/png">
-    <style>
-        /* --- ESTILOS GENERALES --- */
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: 'Poppins', sans-serif; background-color: #f4f6f9; height: 100vh; overflow: hidden; }
-        
-        .dashboard-wrapper { display: flex; height: 100%; position: relative; }
-        
-        /* --- SIDEBAR (Barra Lateral) --- */
-        .sidebar { 
-            width: 280px; /* Un poco más ancho para el perfil */
-            background-color: #2c3136; 
-            color: #fff; 
-            display: flex; flex-direction: column; padding: 20px; 
-            flex-shrink: 0; overflow-y: auto; transition: all 0.3s ease;
-            z-index: 1000;
-        }
-
-        /* ESTILOS DEL NUEVO PERFIL LATERAL */
-        .sidebar-profile-container {
-            text-align: center;
-            padding: 20px 0 30px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-            margin-bottom: 20px;
-        }
-
-        .panel-type-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 25px;
-            display: block;
-            text-transform: capitalize;
-            letter-spacing: 0.5px;
-        }
-
-        .avatar-large {
-            width: 110px;
-            height: 110px;
-            margin: 0 auto 15px auto;
-            border: 4px solid #4b545c; /* Borde del círculo */
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #3a4047; /* Fondo del círculo */
-        }
-
-        .avatar-large i {
-            font-size: 55px;
-            color: #ffffff;
-        }
-
-        .profile-name {
-            font-size: 19px;
-            font-weight: 700;
-            color: #ffffff;
-            margin: 10px 0 5px 0;
-            display: block;
-        }
-
-        .profile-role {
-            font-size: 13px;
-            color: #b8c7ce; /* Color gris claro */
-            font-weight: 400;
-            margin-top: 0;
-        }
-
-        .nav-link-logout { margin-top: auto; color: #ff6b6b; text-decoration: none; display: flex; align-items: center; padding: 10px; transition: 0.3s; font-size: 14px; }
-        .nav-link-logout:hover { background: rgba(255,255,255,0.1); border-radius: 4px; }
-
-        /* --- MAIN CONTENT --- */
-        .main-content { flex: 1; padding: 20px 40px; overflow-y: auto; width: 100%; transition: 0.3s; }
-        .content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
-        .page-title h1 { font-size: 24px; margin: 0; color: #333; }
-        .page-title span { font-size: 14px; color: #777; }
-        
-        .btn-add-new { background-color: #0056b3; color: white; padding: 10px 20px; border-radius: 30px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; box-shadow: 0 4px 6px rgba(0,86,179,0.3); transition: 0.3s; font-family: 'Poppins', sans-serif; font-size: 14px; }
-        .btn-add-new:hover { background-color: #004494; transform: translateY(-2px); }
-
-        /* BARRA DE FILTROS SUPERIOR */
-        .filter-bar { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 25px; }
-        .filter-form { display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap; }
-        .filter-item { flex: 1; min-width: 150px; }
-        .filter-item label { font-size: 13px; font-weight: 500; color: #555; display: block; margin-bottom: 5px; }
-        .filter-control { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Poppins', sans-serif; font-size: 14px; color: #333; }
-        
-        .btn-apply-filter { background: #f39c12; color: white; border: none; padding: 9px 20px; border-radius: 4px; cursor: pointer; font-weight: 600; height: 38px; display: inline-flex; align-items: center; gap: 5px; font-family: 'Poppins', sans-serif; }
-        .btn-apply-filter:hover { background: #e08e0b; }
-        
-        .btn-clear-filter { background: #e0e0e0; color: #333; text-decoration: none; padding: 9px 15px; border-radius: 4px; font-weight: 600; height: 38px; display: inline-flex; align-items: center; font-size: 13px; }
-        .btn-clear-filter:hover { background: #dcdcdc; }
-
-        /* FORM SUBIDA */
-        #form-upload-container { display: none; background: white; padding: 25px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-left: 5px solid #0056b3; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: 500; color: #333; font-size: 14px; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: 'Poppins', sans-serif; font-size: 14px; }
-        .full-width { grid-column: span 2; }
-
-        /* TABLE */
-        .card { background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow: hidden; margin-bottom: 20px; }
-        .table-responsive { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; min-width: 600px; }
-        thead { background-color: #2c3136; color: white; }
-        th { text-align: left; padding: 15px; font-weight: 500; font-size: 14px; letter-spacing: 0.5px; }
-        tbody tr { border-bottom: 1px solid #eee; transition: background 0.2s; }
-        tbody tr:hover { background-color: #f9f9f9; }
-        td { padding: 15px; font-size: 14px; color: #555; vertical-align: middle; }
-
-        .action-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 4px; color: white; margin-right: 5px; text-decoration: none; transition: 0.2s; }
-        .btn-view { background-color: #3c8dbc; }
-        .btn-edit { background-color: #f39c12; }
-        .btn-delete { background-color: #dd4b39; }
-        .action-btn:hover { opacity: 0.8; }
-        .badge-tipo { background: #e8e8e8; color: #555; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
-        
-        .badge-area { padding: 4px 10px; border-radius: 12px; color: white; font-size: 10px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
-        .area-mineria { background-color: #f97316; }
-        .area-hidro { background-color: #2563eb; }
-        .area-amb { background-color: #16a34a; }
-        .area-elec { background-color: #ca8a04; }
-        .area-fisc { background-color: #dc2626; }
-        .area-def { background-color: #6c757d; }
-
-        .alert { padding: 15px; margin-bottom: 20px; border-radius: 4px; font-size: 14px; }
-        .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-        .alert-danger { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-
-        /* --- RESPONSIVE MOBILE --- */
-        .mobile-header { display: none; }
-        .overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:900; }
-
-        @media (max-width: 768px) {
-            .sidebar { position: fixed; top: 0; left: -280px; height: 100%; box-shadow: 2px 0 10px rgba(0,0,0,0.2); }
-            .sidebar.active { left: 0; }
-            
-            .mobile-header { 
-                display: flex; align-items: center; justify-content: space-between;
-                background: #2c3136; color: white; padding: 10px 20px; margin-bottom: 15px; border-radius: 8px;
-            }
-            .menu-toggle { font-size: 24px; cursor: pointer; background: none; border: none; color: white; }
-
-            .main-content { padding: 15px; }
-            .page-title h1 { font-size: 20px; }
-            .page-title span { display: none; }
-            
-            .form-grid { grid-template-columns: 1fr; }
-            .full-width { grid-column: span 1; }
-            .btn-add-new { width: 100%; justify-content: center; margin-top: 10px; }
-            
-            .filter-form { flex-direction: column; align-items: stretch; }
-            .filter-item { width: 100%; }
-            .btn-apply-filter, .btn-clear-filter { width: 100%; justify-content: center; margin-top: 5px; }
-
-            .overlay.active { display: block; }
-        }
-    </style>
+    
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
 </head>
 <body>
 
@@ -245,46 +89,7 @@ $resultado_gestion = $conn->query($sql_gestion);
 
 <div class="dashboard-wrapper">
 
-    <aside class="sidebar" id="mySidebar">
-        
-        <?php
-        // --- LÓGICA PARA EL DISEÑO DEL PERFIL ---
-        
-        if ($es_super_admin) {
-            $titulo_panel = "Panel de Administrador";
-            // Icono para admin (corbata)
-            $icono_avatar = "fa-user-tie"; 
-        } else {
-            // Título dinámico según el rol (Ej: Panel de Jefe de Minería)
-            // Si el rol es muy largo, podrías recortarlo aquí
-            $titulo_panel = "Panel de " . $rol_usuario_logueado;
-            
-            // Icono para usuario normal (silueta)
-            $icono_avatar = "fa-user"; 
-        }
-        ?>
-
-        <div class="sidebar-profile-container">
-            
-            <span class="panel-type-title"><?php echo htmlspecialchars($titulo_panel); ?></span>
-
-            <div class="avatar-large">
-                <i class="fa-solid <?php echo $icono_avatar; ?>"></i>
-            </div>
-
-            <div class="profile-name">
-                <?php echo htmlspecialchars($nombre_persona_logueada); ?>
-            </div>
-
-            <div class="profile-role">
-                <?php echo htmlspecialchars($rol_usuario_logueado); ?>
-            </div>
-
-        </div>
-        <a href="logout.php" class="nav-link-logout">
-            <i class="fa-solid fa-right-from-bracket" style="margin-right: 10px;"></i> Cerrar Sesión
-        </a>
-    </aside>
+    <?php include 'includes/sidebar.php'; ?>
 
     <main class="main-content">
         
@@ -521,26 +326,7 @@ $resultado_gestion = $conn->query($sql_gestion);
     </main>
 </div>
 
-<script>
-    // Mostrar/Ocultar Formulario
-    function toggleForm() {
-        var form = document.getElementById('form-upload-container');
-        if (form.style.display === 'none' || form.style.display === '') {
-            form.style.display = 'block';
-        } else {
-            form.style.display = 'none';
-        }
-    }
-
-    // Mostrar/Ocultar Sidebar en Móvil
-    function toggleSidebar() {
-        var sidebar = document.getElementById('mySidebar');
-        var overlay = document.getElementById('sidebarOverlay');
-        
-        sidebar.classList.toggle('active');
-        overlay.classList.toggle('active');
-    }
-</script>
+<script src="../assets/js/admin.js"></script>
 
 </body>
 </html>
