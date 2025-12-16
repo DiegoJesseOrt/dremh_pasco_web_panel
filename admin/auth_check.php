@@ -6,27 +6,25 @@ if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
-// 2. Comprobar si la variable de sesión 'usuario_id' NO existe
+// 2. Comprobar si está logueado
 if (!isset($_SESSION['usuario_id'])) {
-    
-    // 3. Si no existe, significa que el usuario NO está logueado.
-    
-    // Guardar un mensaje de error
     $_SESSION['error_login'] = "Acceso denegado. Por favor, inicia sesión.";
-    
-    // Redirigir al formulario de login (index.php)
     header("Location: index.php");
-    exit; // Detener la ejecución del script
+    exit;
 }
 
-// Si el script llega hasta aquí, significa que el usuario SÍ está logueado.
-// Guardamos su info en variables para usarla más fácil.
-$id_usuario_logueado = $_SESSION['usuario_id'];
-$nombre_usuario_logueado = $_SESSION['usuario_nombre'];
+// 3. Recuperar datos de sesión (Con protección "??")
+// El operador "??" sirve para decir: "Si esta variable no existe, usa lo que está a la derecha"
 
-// --- LA LÍNEA QUE FALTABA ---
-// Recuperamos el ID del área a la que pertenece el usuario.
-// Será un número (ej: 1) o será NULL (si es Super-Admin).
-$id_area_asignada_logueada = $_SESSION['id_area_asignada'];
+$id_usuario_logueado = $_SESSION['usuario_id'];
+
+// Si no hay nombre de persona, usamos 'Usuario' por defecto
+$nombre_persona_logueada = $_SESSION['usuario_nombre'] ?? 'Usuario'; 
+
+// Si no hay rol, ponemos 'Sin Cargo' para que no salga error
+$rol_usuario_logueado = $_SESSION['usuario_rol'] ?? 'Funcionario';       
+
+// Si no hay área asignada, asumimos NULL (Super Admin)
+$id_area_asignada_logueada = $_SESSION['id_area_asignada'] ?? null;
 
 ?>
