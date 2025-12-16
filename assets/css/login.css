@@ -1,0 +1,179 @@
+/* assets/css/login.css */
+
+/* Fuentes y reseteo básico */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden; /* Evita scroll en PC por defecto */
+}
+
+/* Contenedor principal con la imagen de fondo */
+.login-background {
+    /* Ajuste de ruta: ../img/ apunta a assets/img/ desde assets/css/ */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('../img/mina2.jpg');
+    background-size: cover;
+    background-position: center;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+/* Caja de login (el cuadro blanco) */
+.login-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+    width: 400px;
+    max-width: 90%; /* Asegura que no se salga en pantallas pequeñas */
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Cabecera dentro de la caja */
+.login-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    justify-content: center;
+}
+
+.login-header img {
+    height: 90px;
+    margin-right: 12px;
+}
+
+.login-header .title-group {
+    text-align: left;
+}
+
+.login-header .title-group h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #222;
+}
+
+.login-header .title-group p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Título "Iniciar sesión" */
+.login-box h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #000;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+/* Estilos del formulario */
+form label {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 6px;
+}
+
+form input[type="text"],
+form input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.password-container {
+    position: relative;
+}
+
+#togglePassword {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    color: #0056b3;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+form button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(90deg, #d32f2f, #f57c00 60%, #fbc02d);
+    margin-top: 10px;
+    transition: opacity 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+form button:hover {
+    opacity: 0.9;
+}
+
+.login-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+}
+
+.error {
+    color: #D8000C;
+    background: #FFD2D2;
+    border: 1px solid #D8000C;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* --- ESTILOS RESPONSIVE (MÓVIL) --- */
+@media (max-width: 480px) {
+    body, html {
+        overflow: auto; /* Permitir scroll en móvil */
+    }
+
+    .login-background {
+        padding: 20px;
+        box-sizing: border-box;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .login-box {
+        width: 100%;
+        padding: 25px 20px;
+    }
+
+    .login-header img {
+        height: 60px;
+    }
+
+    .login-header .title-group h3 {
+        font-size: 16px;
+    }
+
+    .login-box h2 {
+        font-size: 20px;
+    }
+}

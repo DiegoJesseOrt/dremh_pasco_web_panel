@@ -1,3 +1,5 @@
+/* assets/css/style.css */
+
 /* --- Reseteo Básico y Estilos Generales --- */
 body {
     font-family: Arial, sans-serif;
@@ -25,13 +27,13 @@ a:hover {
 .main-header {
     background-color: #ffffff;
     padding: 15px 0;
-    border-bottom: 3px solid #0056b3; /* Color institucional */
+    border-bottom: 3px solid #0056b3;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
 .main-header .contenedor {
     display: flex;
-    justify-content: space-between; /* Logo a la izquierda, nav a la derecha */
+    justify-content: space-between;
     align-items: center;
 }
 
@@ -54,8 +56,8 @@ a:hover {
 
 /* --- Contenido Principal --- */
 .main-content {
-    padding: 30px 0; /* Espacio arriba y abajo */
-    min-height: 60vh; /* Asegura que el footer baje */
+    padding: 30px 0;
+    min-height: 60vh;
 }
 
 /* --- Pie de Página (Footer) --- */
@@ -105,7 +107,7 @@ h1 {
     color: #555;
     margin-bottom: 15px;
     display: flex;
-    flex-wrap: wrap; /* Para que se ajuste en móviles */
+    flex-wrap: wrap;
 }
 
 .publicacion-meta span {
