@@ -252,7 +252,11 @@ if (isset($_SESSION['usuario_id'])) {
                 </div>
                 
                 <button type="submit">INGRESAR</button>
-            
+                <div style="text-align: center; margin-top: 15px;">
+                    <a href="recuperar.php" style="color: #0056b3; text-decoration: none; font-size: 13px; font-weight: 500;">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
             </form>
 
             <div class="login-footer">
